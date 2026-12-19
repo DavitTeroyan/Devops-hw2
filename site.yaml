@@ -1,0 +1,16 @@
+---
+- name: Configure web server
+  hosts: web
+  become: true
+  vars:
+    docker_users:
+      - ubuntu
+  roles:
+    - webserver
+    - geerlingguy.docker
+
+- name: Configure database server
+  hosts: db
+  become: true
+  roles:
+    - database

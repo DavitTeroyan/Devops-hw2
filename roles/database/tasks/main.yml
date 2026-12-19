@@ -1,0 +1,18 @@
+---
+- name: Install MariaDB and Python driver
+  ansible.builtin.apt:
+    name:
+      - mariadb-server
+      - python3-pymysql
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Ensure MariaDB is running and enabled
+  ansible.builtin.service:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Create database and user
+  ansible.builtin.import_tasks: db_setup.yml
